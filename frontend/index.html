@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookLoop — Campus Academic Book Exchange & Resale Marketplace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Animated background particles/blobs -->
+<div class="ambient-glow" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+
+<header class="nav glass" id="top">
+  <a class="brand" href="#top">
+    <span class="logo spin-slow">∞</span>
+    <span>Book<em class="brand-accent">Loop</em></span>
+  </a>
+
+  <nav class="links">
+    <a href="#marketplace">Marketplace</a>
+    <a href="#library">Campus Library 🏛️</a>
+    <a href="#campusMap">Safe Map 📍</a>
+    <a href="#notesVault">Notes 📝</a>
+    <a href="#studyPods">Study Pods 👥</a>
+    <a href="#requestBoard">Bounties 🎯</a>
+    <a href="#bookBank">Eco Box 🌿</a>
+    <a href="#leaderboard">Leaderboard 🏆</a>
+    <a href="#exchanges">My Deals</a>
+    <a href="javascript:void(0)" id="navWishlistBtn">Wishlist <span class="badge-dot" id="navWishCount"></span></a>
+    <a href="javascript:void(0)" id="navChatBtn">Chat <span class="badge-dot pulse" id="navChatCount"></span></a>
+    <a href="auth.html" style="color:var(--accent);font-weight:700;display:inline-flex;align-items:center;gap:4px;" title="Open Dedicated Login/Signup Page">Sign In / Register 🔑</a>
+  </nav>
+
+  <label class="navsearch">
+    <span aria-hidden="true">⌕</span>
+    <input id="navSearch" type="search" placeholder="Search title, author, course, sem..." aria-label="Quick search">
+  </label>
+
+  <!-- Connection / Live Server Mode Badge -->
+  <span class="mode-pill glass" id="modePill" title="Connection Mode">
+    <span class="dot" id="modeDot"></span>
+    <span id="modeText">Live Server</span>
+  </span>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+    <span class="icon-sun">☀️</span>
+    <span class="icon-moon">🌙</span>
+  </button>
+
+  <!-- Auth / User Profile Button -->
+  <div class="user-pill-wrap">
+    <button class="user-pill glass" id="userBtn" aria-haspopup="true">
+      <span class="avatar-circle" id="userAvatar">A</span>
+      <span class="user-pill-text">
+        <b id="userNameNav">Aarav Sharma</b>
+        <small id="userKarmaNav">35 Karma · ★ 4.9</small>
+      </span>
+      <span class="pill-caret">▾</span>
+    </button>
+    <div class="user-menu glass" id="userMenu" hidden>
+      <div class="user-menu-header">
+        <strong id="menuName">Aarav Sharma</strong>
+        <span class="menu-dept" id="menuDept">CSE (AI & ML) · Sem 4</span>
+        <span class="menu-id" id="menuRoll">ID: 2023AIM012</span>
+      </div>
+      <div class="menu-divider"></div>
+      <button class="menu-item" id="menuMyListings">📦 My Listed Books</button>
+      <button class="menu-item" id="menuWishlist">❤️ My Wishlist (<span id="userWishNum">0</span>)</button>
+      <button class="menu-item" id="menuSwitchDemo">🔄 Switch Demo Student...</button>
+      <a href="auth.html" class="menu-item" style="text-decoration:none;display:flex;align-items:center;gap:8px;color:var(--accent);font-weight:700;">🔑 Dedicated Sign In / Sign Up Page</a>
+      <button class="menu-item" id="menuSignOut">🚪 Sign Out / Switch Session</button>
+    </div>
+  </div>
+
+  <a class="btn amber glow-hover" href="#list">+ List a Book</a>
+</header>
+
+<!-- LIVE CAMPUS ACTIVITY MARQUEE TICKER -->
+<div class="ticker-bar glass">
+  <div class="ticker-badge">⚡ LIVE CAMPUS ACTIVITY</div>
+  <div class="ticker-marquee">
+    <div class="ticker-track" id="liveTicker">
+      <span>📖 Aarav Sharma listed "Compilers: Principles, Techniques, and Tools" (Dragon Book) · Sem 6</span>
+      <span>🔐 Rohan Verma completed handoff for CLRS Algorithms at Central Library · PIN Verified</span>
+      <span>🔄 Meera Kapoor swapped "Digital Design with Verilog" for "Linear Algebra"</span>
+      <span>⭐ Nisha Rao awarded 5-star review: "Punctual, friendly, textbook in mint condition!"</span>
+      <span>🎁 Isha Gill listed "Engineering Mathematics Higher" (Free Pass ₹0)</span>
+      <span>💬 Kabir Singh started price negotiation for "Thermodynamics"</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-copy">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span> Verified Campus Peer-to-Peer Academic Marketplace
+    </div>
+    <h1>Your shelf is someone else’s <em>syllabus</em>.</h1>
+    <p class="lead">
+      Students can <strong>exchange or sell</strong> used textbooks directly to classmates.
+      Zero shipping fees, campus safe-zone handoffs, fair price recommendations, and verified student trust scores.
+    </p>
+
+    <div class="cta">
+      <a class="btn amber lg glow-hover" href="#marketplace">🔍 Browse Catalog</a>
+      <a class="btn emerald lg" href="#list">🏷️ Sell or Exchange</a>
+      <button class="btn ghost lg" id="heroCalcBtn">⚡ Fair Price Calculator</button>
+    </div>
+
+    <dl class="stats" id="heroStats">
+      <div class="stat-card glass">
+        <dt>Academic Books</dt>
+        <dd data-k="books">–</dd>
+        <span class="stat-sub">Across 8 Semesters</span>
+      </div>
+      <div class="stat-card glass">
+        <dt>Available Now</dt>
+        <dd data-k="available">–</dd>
+        <span class="stat-sub">Ready for handoff</span>
+      </div>
+      <div class="stat-card glass">
+        <dt>Handoffs Done</dt>
+        <dd data-k="completed">–</dd>
+        <span class="stat-sub">100% Verified Deals</span>
+      </div>
+      <div class="stat-card glass">
+        <dt>Active Students</dt>
+        <dd data-k="students">–</dd>
+        <span class="stat-sub">Campus Network</span>
+      </div>
+    </dl>
+  </div>
+
+  <div class="orbit-wrap" aria-hidden="true">
+    <div class="orbit">
+      <i style="--a:0deg;--c:#f5a524"></i>
+      <i style="--a:60deg;--c:#2dd4a0"></i>
+      <i style="--a:120deg;--c:#7c8cff"></i>
+      <i style="--a:180deg;--c:#ff6b81"></i>
+      <i style="--a:240deg;--c:#6ee0f0"></i>
+      <i style="--a:300deg;--c:#d9b8ff"></i>
+    </div>
+    <article class="showcase glass" id="showcase">
+      <p class="muted">Loading featured campus pick…</p>
+    </article>
+  </div>
+</section>
+
+<!-- MARKETPLACE SECTION WITH MULTI-FILTER -->
+<section id="marketplace" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Campus Marketplace</h2>
+      <p class="muted subtitle">Filter by Subject, Semester, Author, Listing Type, and Condition</p>
+    </div>
+    <div class="results-meta">
+      <span class="result-badge" id="resultCount">0 books</span>
+      <button class="btn ghost sm" id="clearFiltersBtn">Reset Filters</button>
+    </div>
+  </div>
+
+  <!-- COMPREHENSIVE FILTER BAR -->
+  <div class="filters-container glass">
+    <!-- Row 1: Search, Subject, Semester, Author -->
+    <div class="filter-row">
+      <div class="filter-field search-field">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label for="q">Keyword Search (100+ Books)</label>
+          <button type="button" class="btn-rec-magic" id="recBtn" title="Recommend books based on your semester & branch">✨ Recommend for Me</button>
+        </div>
+        <div class="input-icon">
+          <span>⌕</span>
+          <input id="q" type="search" placeholder="Title, author, course code, tags..." aria-label="Search catalog">
+        </div>
+      </div>
+
+      <div class="filter-field">
+        <label for="fSubject">Subject</label>
+        <select id="fSubject" aria-label="Subject Filter">
+          <option value="">All Subjects</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="fSemester">Semester</label>
+        <select id="fSemester" aria-label="Semester Filter">
+          <option value="">All Semesters (1–8)</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label for="fAuthor">Author</label>
+        <div class="input-icon">
+          <span>✍</span>
+          <input id="fAuthor" type="search" placeholder="e.g. Schildt, Cormen, Géron..." aria-label="Author Filter">
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Recommendation Pills Bar -->
+    <div class="recommend-pills-bar" id="recPills">
+      <span class="rec-label">⚡ Recommendations:</span>
+      <button type="button" class="rec-chip" id="recMySem">🎓 My Syllabus (<span id="recSemText">Sem 4</span>)</button>
+      <button type="button" class="rec-chip" data-rec="discount">🔥 Top Savings (&gt;60% OFF)</button>
+      <button type="button" class="rec-chip" data-rec="like_new">⭐ Mint Condition (Like New)</button>
+      <button type="button" class="rec-chip" data-rec="free">🎁 Free Pass Books (₹0)</button>
+      <button type="button" class="rec-chip" data-rec="popular">🚀 Most Popular (CSE/AI)</button>
+      <button type="button" class="rec-chip bundler-chip" id="openBundlerBtn">📦 1-Click Semester Bundler</button>
+    </div>
+
+    <!-- Row 2: Listing Type Pills, Condition, Price, Sort, Availability -->
+    <div class="filter-row sub-row">
+      <div class="filter-group">
+        <span class="group-label">Listing Type:</span>
+        <div class="pills" id="fType" role="group" aria-label="Listing type">
+          <button class="on" data-v="">All</button>
+          <button data-v="SALE">🏷️ For Sale</button>
+          <button data-v="SWAP">🔄 Exchange</button>
+          <button data-v="BORROW">⏳ Borrow</button>
+          <button data-v="FREE_PASS">🎁 Free Pass</button>
+        </div>
+      </div>
+
+      <div class="filter-field sm">
+        <label for="fCond">Condition</label>
+        <select id="fCond" aria-label="Condition">
+          <option value="">Any Condition</option>
+          <option value="LIKE_NEW">Like New (100%)</option>
+          <option value="GOOD">Good (75%)</option>
+          <option value="FAIR">Fair (50%)</option>
+          <option value="WORN">Well loved (25%)</option>
+        </select>
+      </div>
+
+      <div class="filter-field sm">
+        <label for="fMaxPrice">Max Price</label>
+        <select id="fMaxPrice" aria-label="Max Price">
+          <option value="">Any Price</option>
+          <option value="200">Under ₹200</option>
+          <option value="350">Under ₹350</option>
+          <option value="500">Under ₹500</option>
+        </select>
+      </div>
+
+      <div class="filter-field sm">
+        <label for="fSort">Sort By</label>
+        <select id="fSort" aria-label="Sort">
+          <option value="newest">Newest First</option>
+          <option value="price_low">Price: Low to High</option>
+          <option value="price_high">Price: High to Low</option>
+          <option value="semester">Semester (1 → 8)</option>
+          <option value="title">Title A–Z</option>
+          <option value="author">Author A–Z</option>
+          <option value="condition">Best Condition</option>
+          <option value="availability">Available First</option>
+        </select>
+      </div>
+
+      <label class="check-toggle">
+        <input type="checkbox" id="fAvail">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Available Only</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- BOOK CATALOG GRID -->
+  <div class="grid" id="grid">
+    <p class="empty glass">Loading textbooks from the campus shelf...</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS SECTION -->
+<section id="how" class="sec">
+  <div class="sec-head">
+    <h2>How Campus Exchange & Sale Works</h2>
+    <p class="muted">Safe, atomic, and student-first peer transactions</p>
+  </div>
+  <ol class="steps">
+    <li class="glass">
+      <span class="step-num">1</span>
+      <b>List It for Sale or Swap</b>
+      <p>Set a fair price or open it for exchange. Add subject, semester, and condition checklist.</p>
+    </li>
+    <li class="glass">
+      <span class="step-num">2</span>
+      <b>Classmates Connect</b>
+      <p>Chat directly in-app, counter-offer prices, or propose a book-for-book direct swap.</p>
+    </li>
+    <li class="glass">
+      <span class="step-num">3</span>
+      <b>Approve & Safe Zone</b>
+      <p>Accept an offer and schedule a safe meetup spot (e.g., Central Library 2nd floor desk).</p>
+    </li>
+    <li class="glass">
+      <span class="step-num">4</span>
+      <b>Handoff with Security PIN</b>
+      <p>Verify the unique 6-digit PIN on physical handoff to guarantee a safe, genuine exchange.</p>
+    </li>
+    <li class="glass">
+      <span class="step-num">5</span>
+      <b>Complete & Rate</b>
+      <p>Ownership transfers atomically. Leave 5-star peer reviews to boost campus trust scores.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- LIST A BOOK / QUICK REQUEST SECTION -->
+<section id="list" class="sec">
+  <div class="sec-head">
+    <h2>List a Book for Sale or Exchange</h2>
+    <p class="muted">Currently logged in as: <strong id="meName">Aarav Sharma</strong></p>
+  </div>
+
+  <div class="two">
+    <!-- NEW LISTING FORM -->
+    <form class="glass form" id="bookForm" novalidate>
+      <div class="form-title-row">
+        <h3>New Book Listing</h3>
+        <span class="form-badge">Instant Campus Listing</span>
+      </div>
+
+      <label>
+        Book Title *
+        <input name="title" required minlength="2" maxlength="120" placeholder="e.g. Operating System Concepts">
+      </label>
+
+      <div class="row">
+        <label>
+          Author(s) *
+          <input name="author" required minlength="2" maxlength="90" placeholder="e.g. Silberschatz, Galvin">
+        </label>
+        <label>
+          Semester *
+          <select name="semester" required>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3" selected>Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Course Code *
+          <input name="course" required placeholder="e.g. 25CSE0202" pattern="[A-Za-z0-9 ]{4,12}">
+        </label>
+        <label>
+          Subject *
+          <input name="subject" required list="subjects" placeholder="e.g. Computer Science">
+        </label>
+      </div>
+      <datalist id="subjects"></datalist>
+
+      <!-- Listing Type and Pricing -->
+      <div class="row">
+        <label>
+          Listing Intent *
+          <select name="type" id="listingTypeSel">
+            <option value="SALE">For Sale 🏷️</option>
+            <option value="SWAP">Exchange / Swap 🔄</option>
+            <option value="BOTH" selected>Both (Sale or Swap) 🤝</option>
+            <option value="BORROW">Borrow (Return later) ⏳</option>
+            <option value="FREE_PASS">Free Pass (Give away) 🎁</option>
+          </select>
+        </label>
+        <label id="priceWrap">
+          Selling Price (₹)
+          <div class="input-calc-row">
+            <input name="price" id="listingPrice" type="number" min="0" max="9999" step="10" placeholder="250" value="250">
+            <button type="button" class="btn ghost sm" id="formCalcBtn" title="Calculate fair price">⚡ Estimate</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="row">
+        <label>
+          Original MRP (₹)
+          <input name="originalPrice" id="listingMrp" type="number" min="0" max="9999" placeholder="650" value="650">
+        </label>
+        <label>
+          Edition
+          <input name="edition" placeholder="e.g. 10th Dinosaur Edition">
+        </label>
+      </div>
+
+      <!-- Physical Condition & Highlighting Audit -->
+      <div class="row">
+        <label>
+          Condition *
+          <select name="condition">
+            <option value="LIKE_NEW">Like new (Pristine, 100%)</option>
+            <option value="GOOD" selected>Good (Minor wear, 75%)</option>
+            <option value="FAIR">Fair (Visible marks, 50%)</option>
+            <option value="WORN">Well loved (Heavy use, 25%)</option>
+          </select>
+        </label>
+        <label>
+          Highlighting / Notes
+          <select name="highlightLevel">
+            <option value="NONE" selected>None (Clean pages)</option>
+            <option value="LIGHT">Light (Pencil annotations only)</option>
+            <option value="MODERATE">Moderate (Yellow highlighter)</option>
+            <option value="HEAVY">Heavy (Pen &amp; highlighters)</option>
+          </select>
+        </label>
+      </div>
+
+      <label>
+        Condition Inspection Notes
+        <input name="conditionNotes" placeholder="e.g. All pages intact, formulas bookmarked with sticky tabs">
+      </label>
+
+      <label>
+        Search Tags <small class="muted">(comma-separated, up to 6)</small>
+        <input name="tags" placeholder="os, kernel, threads, syllabus">
+      </label>
+
+      <p class="err" id="bookErr" role="alert"></p>
+
+      <div class="form-actions">
+        <button class="btn amber lg glow-hover" type="submit">Publish Listing</button>
+      </div>
+
+      <div class="csv">
+        <a class="btn ghost sm" href="/api/export">⬇️ Export Catalog CSV</a>
+        <label class="btn ghost sm">
+          ⬆️ Import CSV
+          <input type="file" id="csvIn" accept=".csv,text/csv" hidden>
+        </label>
+      </div>
+    </form>
+
+    <!-- QUICK BUY / EXCHANGE REQUEST FORM -->
+    <div class="right-stack">
+      <form class="glass form" id="reqForm" novalidate>
+        <h3>Send Quick Request</h3>
+        <p class="muted sm">Reserve a book for purchase or campus exchange</p>
+
+        <label>
+          Select Available Book
+          <select name="bookId" id="reqBook" required></select>
+        </label>
+
+        <label id="reqOfferWrap" hidden>
+          Offer One of Your Books to Swap (Optional)
+          <select name="offeredBookId" id="reqOfferedBook">
+            <option value="0">None (Standard Request)</option>
+          </select>
+        </label>
+
+        <label>
+          Proposed Message &amp; Meetup Time
+          <small id="msgCount">0 / 240</small>
+          <textarea name="message" rows="3" maxlength="240" placeholder="Hi! Could we meet at the Central Library desk today around 4:30 PM?"></textarea>
+        </label>
+
+        <p class="err" id="reqErr" role="alert"></p>
+        <button class="btn emerald lg" type="submit">Submit Request</button>
+      </form>
+
+      <!-- Campus Safety & Integrity Notice Card -->
+      <div class="glass card safety-card">
+        <h4>🛡️ Campus Safety Guidelines</h4>
+        <ul class="safety-list">
+          <li><strong>Meet in Safe Zones:</strong> Library reference desk, campus cafeteria, or department lounges.</li>
+          <li><strong>Verify Security PIN:</strong> Both parties get a 6-digit handoff PIN on deal approval.</li>
+          <li><strong>No Graded Solutions:</strong> Share textbooks only; honor campus academic integrity codes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MY DEALS & EXCHANGES SECTION -->
+<section id="exchanges" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>My Deals &amp; Exchanges</h2>
+      <p class="muted">Manage your incoming requests, outgoing offers, and active handoffs</p>
+    </div>
+    <div class="acting-bar glass">
+      <span>Active Student:</span>
+      <select id="meSel" aria-label="Switch active student"></select>
+    </div>
+  </div>
+
+  <div class="pills tabs" id="exTabs">
+    <button class="on" data-v="incoming">Incoming Requests <span class="badge" id="cIn">0</span></button>
+    <button data-v="outgoing">Outgoing Requests <span class="badge" id="cOut">0</span></button>
+  </div>
+
+  <div class="list" id="exList">
+    <p class="empty glass">Loading your exchanges...</p>
+  </div>
+</section>
+
+<!-- CAMPUS & GLOBAL DIGITAL LIBRARY SECTION -->
+<section id="library" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Campus &amp; Global Digital Library 🏛️</h2>
+      <p class="muted subtitle">Live connection to <strong>Open Library &amp; Internet Archive</strong> · Preview millions of volumes online &amp; manage your 3D Campus Reading Pass</p>
+    </div>
+    <div class="results-meta">
+      <span class="result-badge">🌐 Open Library Live Connected</span>
+    </div>
+  </div>
+
+  <div class="two">
+    <!-- LEFT PANE: Real Open Library API Live Search -->
+    <div class="glass form open-library-pane">
+      <div class="form-title-row">
+        <h3>Search Real Online Libraries</h3>
+        <span class="form-badge">Live API</span>
+      </div>
+      <p class="muted sm">Search millions of academic volumes live from <a href="https://openlibrary.org" target="_blank" rel="noopener" style="text-decoration:underline;color:var(--cyan);font-weight:700;">OpenLibrary.org</a> with real cover previews and free online reading links.</p>
+
+      <div class="input-icon" style="margin-bottom:12px;">
+        <span>⌕</span>
+        <input type="search" id="openLibSearch" placeholder="Search Open Library (e.g. Artificial Intelligence, Operating Systems, Tanenbaum)...">
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn amber sm" id="openLibBtn">Search Open Library API</button>
+        <button type="button" class="btn ghost sm" id="openLibQuickAi">AI / ML</button>
+        <button type="button" class="btn ghost sm" id="openLibQuickOs">Operating Systems</button>
+        <button type="button" class="btn ghost sm" id="openLibQuickAlg">Algorithms</button>
+      </div>
+
+      <div class="open-lib-results" id="openLibResults">
+        <p class="muted sm" style="text-align:center;padding:26px;">Click "Search Open Library API" or type any topic above to fetch real academic books live from openlibrary.org!</p>
+      </div>
+    </div>
+
+    <!-- RIGHT PANE: 3D Flip Campus Digital Library Card & Borrowed Books -->
+    <div class="right-stack">
+      <div class="lib-card-3d-wrap" id="libCardWrap" title="Click to flip library card">
+        <div class="lib-card-inner" id="libCardInner">
+          <!-- Card Front -->
+          <div class="lib-card-front glass">
+            <div class="lib-card-header">
+              <span class="logo sm">∞</span>
+              <div>
+                <strong>CAMPUS READING PASS</strong>
+                <small>CENTRAL LIBRARY SERVICES</small>
+              </div>
+              <span class="lib-chip">ACTIVE</span>
+            </div>
+            <div class="lib-card-body">
+              <div class="lib-avatar" id="libAvatar">A</div>
+              <div>
+                <b id="libStudentName">Aarav Sharma</b>
+                <span id="libDeptText">CSE (AI &amp; ML) · Sem 4</span>
+                <span class="lib-id" id="libRollText">ROLL: 2023AIM012</span>
+              </div>
+            </div>
+            <div class="lib-card-footer">
+              <span>QUOTA: <strong>3 OF 5 BOOKS</strong></span>
+              <span class="lib-flip-hint">⟳ Click to Flip</span>
+            </div>
+          </div>
+
+          <!-- Card Back -->
+          <div class="lib-card-back glass">
+            <div class="lib-barcode">||| |||| || ||||| ||| |||||||</div>
+            <span class="lib-barcode-text">CAMPUS-ID-98234-BCSE</span>
+            <ul class="lib-rules">
+              <li>Borrow limit: 21 days per textbook</li>
+              <li>Renew online anytime before due date</li>
+              <li>Emergency: library-help@campus.edu</li>
+            </ul>
+            <button type="button" class="btn emerald sm" id="libRenewBtn">Renew Campus Reading Pass</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Campus Checkouts with Countdown -->
+      <div class="glass card" style="padding:18px;">
+        <h4 style="margin:0 0 10px;font-size:16px;">⏳ Your Active Campus Rentals</h4>
+        <div id="activeRentalsList" class="rentals-list">
+          <div class="rental-item">
+            <div>
+              <b>Introduction to Algorithms (CLRS)</b>
+              <small class="muted">Borrowed from Rohan Verma · Sem 3</small>
+            </div>
+            <div class="rental-timer">
+              <span class="badge b-APPROVED">Due in 5 days</span>
+              <button class="btn ghost sm" style="padding:3px 8px;font-size:11px;" onclick="toast('Loan extended by 7 days!')">Extend</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERACTIVE CAMPUS SAFE ZONE MAP -->
+<section id="campusMap" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Campus Safe Meetup Zones 📍</h2>
+      <p class="muted subtitle">Click any designated safe zone on campus to inspect security features and set as your meetup spot</p>
+    </div>
+  </div>
+
+  <div class="campus-map-card glass">
+    <div class="map-interactive-view" id="campusMapInteractive">
+      <svg viewBox="0 0 800 450" class="campus-svg-map" aria-label="Campus Map">
+        <rect width="800" height="450" rx="18" fill="rgba(10, 18, 38, 0.85)" stroke="var(--line)"/>
+        <!-- Pathways -->
+        <path d="M 100 225 L 700 225 M 400 60 L 400 390 M 200 120 L 600 330 M 200 330 L 600 120" stroke="rgba(255,255,255,0.07)" stroke-width="24" stroke-linecap="round"/>
+        <!-- Buildings -->
+        <rect x="330" y="80" width="140" height="90" rx="12" fill="rgba(124, 140, 255, 0.18)" stroke="var(--indigo)" stroke-width="2"/>
+        <text x="400" y="130" text-anchor="middle" fill="var(--indigo)" font-size="13" font-weight="700">Central Library</text>
+
+        <rect x="120" y="180" width="130" height="80" rx="12" fill="rgba(45, 212, 160, 0.18)" stroke="var(--emerald)" stroke-width="2"/>
+        <text x="185" y="225" text-anchor="middle" fill="var(--emerald)" font-size="13" font-weight="700">Main Canteen</text>
+
+        <rect x="550" y="180" width="140" height="80" rx="12" fill="rgba(245, 165, 36, 0.18)" stroke="var(--amber)" stroke-width="2"/>
+        <text x="620" y="225" text-anchor="middle" fill="var(--amber)" font-size="13" font-weight="700">Student Activity (SAC)</text>
+
+        <rect x="330" y="270" width="140" height="90" rx="12" fill="rgba(110, 224, 240, 0.18)" stroke="var(--cyan)" stroke-width="2"/>
+        <text x="400" y="320" text-anchor="middle" fill="var(--cyan)" font-size="13" font-weight="700">Dept of CSE Labs</text>
+
+        <circle cx="100" cy="80" r="35" fill="rgba(255, 107, 129, 0.18)" stroke="var(--rose)" stroke-width="2"/>
+        <text x="100" y="85" text-anchor="middle" fill="var(--rose)" font-size="12" font-weight="700">North Gate</text>
+
+        <!-- Interactive Pins -->
+        <g class="map-pin active" data-spot="Central Library — 2nd Floor Reference Desk" transform="translate(400, 110)">
+          <circle r="14" fill="var(--indigo)" class="pin-pulse"/>
+          <text y="5" text-anchor="middle" fill="#fff" font-size="14">📍</text>
+        </g>
+        <g class="map-pin" data-spot="Campus Main Canteen / Cafeteria Foyer" transform="translate(185, 210)">
+          <circle r="14" fill="var(--emerald)" class="pin-pulse"/>
+          <text y="5" text-anchor="middle" fill="#fff" font-size="14">📍</text>
+        </g>
+        <g class="map-pin" data-spot="Student Activity Center (SAC) — Reception Lounge" transform="translate(620, 210)">
+          <circle r="14" fill="var(--amber)" class="pin-pulse"/>
+          <text y="5" text-anchor="middle" fill="#fff" font-size="14">📍</text>
+        </g>
+        <g class="map-pin" data-spot="Department of CSE — 1st Floor Lab Corridor" transform="translate(400, 305)">
+          <circle r="14" fill="var(--cyan)" class="pin-pulse"/>
+          <text y="5" text-anchor="middle" fill="#fff" font-size="14">📍</text>
+        </g>
+      </svg>
+    </div>
+    <div class="map-info-panel" id="mapInfoPanel">
+      <div class="map-spot-badge">SELECTED SAFE ZONE</div>
+      <h3 id="mapSpotTitle">Central Library — 2nd Floor Reference Desk</h3>
+      <p id="mapSpotDesc" class="muted">Well-lit, CCTV-monitored public reading desks. Highly recommended for book condition inspection and cash/UPI handoffs between classes.</p>
+      <div class="map-spot-meta">
+        <span>🕒 Recommended Hours: <strong>9:00 AM – 7:30 PM</strong></span>
+        <span>🛡️ Security: <strong>Campus Guard On-Duty</strong></span>
+      </div>
+      <button type="button" class="btn emerald" id="mapSelectBtn">Use This Safe Zone in Meetup Form</button>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS INSIGHTS & ANALYTICS SECTION -->
+<section id="analytics" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Campus Shelf Insights</h2>
+      <p class="muted">Live analytics computed across campus with Java Streams</p>
+    </div>
+  </div>
+
+  <div class="an-grid">
+    <!-- Chart: Subject Distribution -->
+    <div class="glass card">
+      <h3>Textbooks by Subject</h3>
+      <div id="bySubject" class="bars"></div>
+    </div>
+
+    <!-- Chart: Semester Distribution -->
+    <div class="glass card">
+      <h3>Distribution by Semester (1–8)</h3>
+      <div id="bySemester" class="bars"></div>
+    </div>
+
+    <!-- Donut: Exchange & Sale Types -->
+    <div class="glass card">
+      <h3>Exchange &amp; Sale Types</h3>
+      <div class="donutrow">
+        <div class="donut" id="donut"></div>
+        <ul id="donutLegend" class="legend"></ul>
+      </div>
+    </div>
+
+    <!-- Shelf Health & Top Students -->
+    <div class="glass card">
+      <h3>Platform Health &amp; Activity</h3>
+      <div id="health"></div>
+      <h3 class="sp">Top Campus Lenders</h3>
+      <ol id="top" class="top"></ol>
+      <h3 class="sp">Background Worker Audit Log</h3>
+      <ul id="log" class="log"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+
+<!-- ========================================== -->
+<!-- 1. HANDWRITTEN TOPPERS' NOTES & PYQ VAULT -->
+<!-- ========================================== -->
+<section id="notesVault" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Handwritten Toppers' Notes &amp; PYQ Vault 📝⚡</h2>
+      <p class="muted subtitle">Download verified high-scoring class notes, previous year exam questions (PYQs), and formula cheat sheets shared by campus toppers</p>
+    </div>
+    <div>
+      <button type="button" class="btn amber sm" id="btnUploadNoteModal">+ Upload Class Notes</button>
+    </div>
+  </div>
+
+  <div class="filter-row" style="margin-bottom:14px;">
+    <div class="pills" id="notesSemFilter">
+      <button class="pill active" data-notes-sem="all">All Semesters</button>
+      <button class="pill" data-notes-sem="1">Sem 1</button>
+      <button class="pill" data-notes-sem="2">Sem 2</button>
+      <button class="pill" data-notes-sem="3">Sem 3</button>
+      <button class="pill" data-notes-sem="4">Sem 4</button>
+      <button class="pill" data-notes-sem="5">Sem 5</button>
+      <button class="pill" data-notes-sem="6">Sem 6</button>
+    </div>
+  </div>
+
+  <div class="notes-grid" id="notesListGrid">
+    <!-- Populated by JavaScript -->
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 2. CAMPUS STUDY PODS & REVISION CIRCLES   -->
+<!-- ========================================== -->
+<section id="studyPods" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Campus Study Pods &amp; Revision Circles 👥📚</h2>
+      <p class="muted subtitle">Join course-specific peer study groups for upcoming midterms, lab preps, and syllabus sprints</p>
+    </div>
+    <div>
+      <button type="button" class="btn emerald sm" id="btnCreatePodModal">+ Create Study Pod</button>
+    </div>
+  </div>
+
+  <div class="pods-grid" id="podsListGrid">
+    <!-- Populated by JavaScript -->
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 3. CAMPUS BOOK REQUEST & BOUNTY BOARD      -->
+<!-- ========================================== -->
+<section id="requestBoard" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Campus Book Request &amp; Bounty Board 🎯📢</h2>
+      <p class="muted subtitle">Can't find a textbook in the marketplace? Post a wanted request or fulfill a classmate's bounty for instant karma</p>
+    </div>
+    <div>
+      <button type="button" class="btn rose sm" id="btnPostBountyModal">+ Post Book Request</button>
+    </div>
+  </div>
+
+  <div class="bounty-grid" id="bountyListGrid">
+    <!-- Populated by JavaScript -->
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 4. CAMPUS ECO BOOK BANK & DROP-BOX HUB     -->
+<!-- ========================================== -->
+<section id="bookBank" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Campus Eco Book Bank &amp; Green Drop-Box Hub 🌿📦</h2>
+      <p class="muted subtitle">Give old textbooks a second life — drop books in campus eco-boxes to help junior cohorts and save trees</p>
+    </div>
+    <span class="result-badge" style="background:rgba(16,185,129,0.18);color:#10b981;font-weight:700;">🌱 Green Campus Initiative</span>
+  </div>
+
+  <!-- Eco Impact Counters -->
+  <div class="eco-metrics-row glass">
+    <div class="eco-metric-item">
+      <span class="eco-metric-icon">🌳</span>
+      <div>
+        <strong class="eco-metric-value" id="ecoTreesCount">184 Trees</strong>
+        <span class="eco-metric-label">Saved through book reuse</span>
+      </div>
+    </div>
+    <div class="eco-metric-item">
+      <span class="eco-metric-icon">📄</span>
+      <div>
+        <strong class="eco-metric-value" id="ecoPaperCount">1,150 kg</strong>
+        <span class="eco-metric-label">Virgin paper preserved</span>
+      </div>
+    </div>
+    <div class="eco-metric-item">
+      <span class="eco-metric-icon">💨</span>
+      <div>
+        <strong class="eco-metric-value" id="ecoCo2Count">2.4 Tons</strong>
+        <span class="eco-metric-label">CO₂ footprint prevented</span>
+      </div>
+    </div>
+    <div class="eco-metric-item">
+      <span class="eco-metric-icon">🎓</span>
+      <div>
+        <strong class="eco-metric-value" id="ecoStudentsCount">640+</strong>
+        <span class="eco-metric-label">Students supported</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Campus Drop-Box Network & Pledge Form -->
+  <div class="two" style="margin-top:20px;">
+    <div class="glass form">
+      <h3>Active Campus Drop-Box Locations</h3>
+      <div class="drop-boxes-list">
+        <div class="drop-box-card">
+          <div class="drop-box-icon">📦</div>
+          <div>
+            <strong>Central Library — Main Foyer Drop-Box</strong>
+            <p class="muted sm">Ground Floor near Turnstiles · 24/7 Security CCTV</p>
+            <span class="badge b-APPROVED">ACTIVE &amp; MONITORED</span>
+          </div>
+        </div>
+        <div class="drop-box-card">
+          <div class="drop-box-icon">📦</div>
+          <div>
+            <strong>Hostel Block B Entrance Hub</strong>
+            <p class="muted sm">Next to warden proctor desk · Emptied daily at 6 PM</p>
+            <span class="badge b-APPROVED">ACTIVE</span>
+          </div>
+        </div>
+        <div class="drop-box-card">
+          <div class="drop-box-icon">📦</div>
+          <div>
+            <strong>Student Activity Center (SAC) Canteen</strong>
+            <p class="muted sm">First Floor entrance lobby · High convenience</p>
+            <span class="badge b-APPROVED">ACTIVE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pledge Book Donation Form -->
+    <div class="glass form">
+      <h3>Pledge a Book Donation</h3>
+      <p class="muted sm">Pledge any academic book to receive an official verified <strong>Campus Eco-Donor Certificate</strong> and +25 Karma points!</p>
+      <form id="ecoPledgeForm">
+        <label>
+          Book Title &amp; Subject *
+          <input type="text" id="ecoBookTitle" placeholder="e.g. Higher Engineering Mathematics" required>
+        </label>
+        <div class="row">
+          <label>
+            Target Semester
+            <select id="ecoSemester">
+              <option value="1">Sem 1</option>
+              <option value="2">Sem 2</option>
+              <option value="3">Sem 3</option>
+              <option value="4">Sem 4</option>
+              <option value="5">Sem 5</option>
+              <option value="6">Sem 6</option>
+            </select>
+          </label>
+          <label>
+            Preferred Drop-Box
+            <select id="ecoDropBoxSel">
+              <option>Central Library Main Foyer</option>
+              <option>Hostel Block B Entrance</option>
+              <option>Student Activity Center (SAC)</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn emerald lg" style="width:100%;margin-top:12px;">Pledge Book &amp; Generate Certificate 📜</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 5. CAMPUS KARMA LEADERBOARD & HALL OF FAME -->
+<!-- ========================================== -->
+<section id="leaderboard" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Campus Karma Leaderboard &amp; Hall of Fame 🏆🌟</h2>
+      <p class="muted subtitle">Recognizing top peer mentors, frequent exchangers, and academic lifesavers on campus</p>
+    </div>
+    <span class="result-badge">Weekly Updated Rankings</span>
+  </div>
+
+  <div class="leaderboard-layout">
+    <!-- Podium Top 3 -->
+    <div class="podium-row">
+      <!-- 2nd Place -->
+      <div class="podium-card podium-silver glass">
+        <span class="podium-rank">🥈 #2</span>
+        <div class="podium-avatar">R</div>
+        <strong>Rohan Verma</strong>
+        <span class="muted sm">CSE · Sem 5</span>
+        <div class="podium-stats">
+          <b>190 Karma</b> · 31 Swaps
+        </div>
+        <span class="chip">Academic Hero</span>
+      </div>
+
+      <!-- 1st Place -->
+      <div class="podium-card podium-gold glass">
+        <span class="podium-crown">👑</span>
+        <span class="podium-rank">🥇 #1 Champion</span>
+        <div class="podium-avatar">A</div>
+        <strong>Aarav Sharma</strong>
+        <span class="muted sm">CSE (AI &amp; ML) · Sem 4</span>
+        <div class="podium-stats">
+          <b style="color:#f59e0b;font-size:1.1rem;">245 Karma</b> · 38 Swaps
+        </div>
+        <span class="chip" style="background:#f59e0b;color:#fff;">Campus Legend</span>
+      </div>
+
+      <!-- 3rd Place -->
+      <div class="podium-card podium-bronze glass">
+        <span class="podium-rank">🥉 #3</span>
+        <div class="podium-avatar">M</div>
+        <strong>Meera Kapoor</strong>
+        <span class="muted sm">ECE · Sem 3</span>
+        <div class="podium-stats">
+          <b>150 Karma</b> · 24 Swaps
+        </div>
+        <span class="chip">Quick Responder</span>
+      </div>
+    </div>
+
+    <!-- Your Karma Standing Progress Card -->
+    <div class="user-standing-box glass" id="userStandingBox">
+      <div style="display:flex;align-items:center;gap:16px;">
+        <div class="lib-avatar" id="standingAvatar">A</div>
+        <div>
+          <h4 style="margin:0 0 4px;" id="standingName">Aarav Sharma</h4>
+          <span class="muted sm" id="standingDept">CSE (AI &amp; ML) · Sem 4</span>
+        </div>
+      </div>
+      <div class="standing-progress-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:6px;">
+          <span>Current Karma: <strong id="standingKarma">35 Karma</strong></span>
+          <span class="muted">Next Tier: Senior Campus Mentor (50 Karma)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="standingProgressBar" style="width:70%;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================== -->
+<!-- 6. CAMPUS HONOR CODE & INTERACTIVE FAQ     -->
+<!-- ========================================== -->
+<section id="honorCode" class="sec">
+  <div class="sec-head">
+    <div>
+      <h2>Campus Honor Code &amp; Trust Architecture 🛡️📜</h2>
+      <p class="muted subtitle">Zero-fraud peer exchange built on identity verification, condition transparency, and atomic PIN handoffs</p>
+    </div>
+    <span class="badge b-APPROVED" style="font-size:0.8rem;padding:6px 14px;">1,200+ Signed Pledges</span>
+  </div>
+
+  <div class="honor-code-grid two">
+    <div class="glass form">
+      <h3>The BookLoop Campus Pledge</h3>
+      <ul class="honor-rules-list">
+        <li><strong>Honest Condition Disclosure:</strong> Accurate reporting of highlight levels, pencil notes, and missing appendix sheets.</li>
+        <li><strong>CCTV Safe Zone Handoff:</strong> Always exchange at designated campus hubs to guarantee personal safety.</li>
+        <li><strong>Atomic 6-Digit PIN:</strong> Only share the security PIN after physical inspection of textbook binding and pages.</li>
+        <li><strong>Non-Profit Free Pass:</strong> Passed-down books marked as ₹0 Free Pass must remain free for junior cohorts.</li>
+      </ul>
+      <div style="margin-top:20px;text-align:center;">
+        <button type="button" class="btn emerald lg" id="btnSignPledge">
+          ✍️ Sign Campus Honor Pledge (+5 Karma)
+        </button>
+        <p class="muted sm" id="pledgeSignedText" style="margin-top:8px;">You have signed the campus honor pledge for this academic year.</p>
+      </div>
+    </div>
+
+    <!-- Interactive FAQ Accordion -->
+    <div class="glass form">
+      <h3>Frequently Asked Questions</h3>
+      <div class="interactive-faq-list">
+        <details class="glass-sub" open>
+          <summary>How does the 6-Digit Security PIN prevent fraud?</summary>
+          <p>Every accepted deal generates a unique cryptographic 6-digit PIN and live QR code. The buyer only reveals the PIN to the seller after holding and inspecting the physical book in a designated campus safe zone. Once the seller submits the PIN, ownership transfers atomically!</p>
+        </details>
+        <details class="glass-sub">
+          <summary>What if the book's condition doesn't match the listing?</summary>
+          <p>You can decline the exchange on the spot with zero penalties. You can also file a condition dispute through the peer rating system which adjusts the seller's trust score accordingly.</p>
+        </details>
+        <details class="glass-sub">
+          <summary>How does the Fair Resale Price Estimator work?</summary>
+          <p>Our algorithm takes the book's original retail MRP, age in semesters, edition status, and highlight level (None, Light, Moderate, Heavy) to recommend 50%–70% savings while providing fair cash return to the senior.</p>
+        </details>
+        <details class="glass-sub">
+          <summary>Can I run this app completely via VS Code Live Server?</summary>
+          <p>Yes! BookLoop includes a persistent browser storage engine in <code>app.js</code> and <code>auth.html</code> that handles all students, logins, 100 books, P2P chats, notes, and study pods locally in <code>localStorage</code> without requiring Java or Node.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- MODAL: ECO-DONOR CERTIFICATE -->
+<div class="modal" id="certificateModal" hidden>
+  <div class="modal-card glass" style="max-width:540px;">
+    <button class="x" id="certClose" aria-label="Close">×</button>
+    <div class="certificate-preview-box" id="certPrintArea">
+      <div class="cert-seal">🏅</div>
+      <h2 style="margin:0 0 4px;font-size:1.4rem;letter-spacing:1px;text-transform:uppercase;">Certificate of Campus Eco-Honor</h2>
+      <p style="font-size:0.8rem;color:#64748b;margin:0 0 16px 0;">CAMPUS BOOKLOOP SUSTAINABILITY INITIATIVE</p>
+      
+      <p style="font-size:0.95rem;line-height:1.5;">This certifies that</p>
+      <h3 style="font-size:1.3rem;color:#4338ca;margin:4px 0;" id="certStudentName">Aarav Sharma</h3>
+      <p style="font-size:0.88rem;color:#475569;margin:0 0 14px 0;">has pledged and donated an academic textbook:</p>
+      
+      <div style="background:#f1f5f9;border-radius:10px;padding:10px 14px;margin-bottom:16px;">
+        <strong id="certBookTitle" style="font-size:1rem;color:#0f172a;">Higher Engineering Mathematics</strong>
+        <div style="font-size:0.78rem;color:#64748b;" id="certMetaText">Semester 1 · Central Library Main Foyer</div>
+      </div>
+
+      <p style="font-size:0.82rem;color:#10b981;font-weight:700;">🌱 +25 Karma Earned · 1 Tree Protected · Junior Cohort Supported</p>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px;">
+      <button type="button" class="btn amber sm" style="flex:1;" onclick="window.print()">🖨️ Print / Save Certificate</button>
+      <button type="button" class="btn ghost sm" id="certOkBtn">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: UPLOAD NOTES -->
+<div class="modal" id="uploadNoteModal" hidden>
+  <div class="modal-card glass" style="max-width:500px;">
+    <button class="x" id="uploadNoteClose" aria-label="Close">×</button>
+    <h3>Upload Class Notes / PYQ Solutions 📝</h3>
+    <p class="muted sm">Share your handwritten notes, formula cheat sheets, or lab manuals with your campus peers.</p>
+    <form id="uploadNoteForm">
+      <label>
+        Notes Title *
+        <input type="text" id="noteInputTitle" placeholder="e.g. Java Complete Handwritten Exam Notes" required>
+      </label>
+      <div class="row">
+        <label>
+          Subject *
+          <input type="text" id="noteInputSubject" placeholder="e.g. Computer Science" required>
+        </label>
+        <label>
+          Semester *
+          <select id="noteInputSem" required>
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3" selected>Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        Select PDF / Document *
+        <input type="file" id="noteInputFile" accept=".pdf,.doc,.docx" required>
+      </label>
+      <button type="submit" class="btn amber lg" style="width:100%;margin-top:14px;">Upload &amp; Share with Campus 🚀</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: CREATE STUDY POD -->
+<div class="modal" id="createPodModal" hidden>
+  <div class="modal-card glass" style="max-width:500px;">
+    <button class="x" id="createPodClose" aria-label="Close">×</button>
+    <h3>Start a New Campus Study Pod 👥</h3>
+    <p class="muted sm">Form a syllabus revision group for upcoming exams or lab prep.</p>
+    <form id="createPodForm">
+      <label>
+        Study Pod Name *
+        <input type="text" id="podInputTitle" placeholder="e.g. Operating Systems Kernel Study Group" required>
+      </label>
+      <div class="row">
+        <label>
+          Course Code *
+          <input type="text" id="podInputCode" placeholder="e.g. 25CSE0304" required>
+        </label>
+        <label>
+          Semester *
+          <select id="podInputSem" required>
+            <option value="1">Sem 1</option>
+            <option value="2">Sem 2</option>
+            <option value="3">Sem 3</option>
+            <option value="4" selected>Sem 4</option>
+            <option value="5">Sem 5</option>
+            <option value="6">Sem 6</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        Meetup Venue &amp; Time *
+        <input type="text" id="podInputMeetup" placeholder="e.g. Library Study Room 3 · Thursday 4:30 PM" required>
+      </label>
+      <button type="submit" class="btn emerald lg" style="width:100%;margin-top:14px;">Launch Study Pod 🚀</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: POST BOUNTY / BOOK REQUEST -->
+<div class="modal" id="postBountyModal" hidden>
+  <div class="modal-card glass" style="max-width:500px;">
+    <button class="x" id="postBountyClose" aria-label="Close">×</button>
+    <h3>Post a Book Request / Bounty 🎯</h3>
+    <p class="muted sm">Can't find a textbook? Post a wanted request and let seniors or peers notify you.</p>
+    <form id="postBountyForm">
+      <label>
+        Book Title &amp; Edition *
+        <input type="text" id="bountyInputTitle" placeholder="e.g. Sedra & Smith Microelectronics 7th Ed" required>
+      </label>
+      <div class="row">
+        <label>
+          Course Code / Subject *
+          <input type="text" id="bountyInputCourse" placeholder="e.g. 25ECE0302" required>
+        </label>
+        <label>
+          Target Semester *
+          <select id="bountyInputSem" required>
+            <option value="1">Sem 1</option>
+            <option value="2">Sem 2</option>
+            <option value="3">Sem 3</option>
+            <option value="4" selected>Sem 4</option>
+            <option value="5">Sem 5</option>
+            <option value="6">Sem 6</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        Reward / Offer *
+        <input type="text" id="bountyInputReward" placeholder="e.g. Offering ₹300 cash or swap with Mano Digital Design" required>
+      </label>
+      <button type="submit" class="btn rose lg" style="width:100%;margin-top:14px;">Publish Campus Bounty 📢</button>
+    </form>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div>
+    <strong class="foot-brand">BookLoop</strong>
+    <p class="muted">Academic Peer-to-Peer Book Exchange &amp; Resale Marketplace<br>B.E. CSE (AI &amp; ML) · 25CSE0202 Programming in Java</p>
+  </div>
+  <div class="foot-tech">
+    <span class="chip">Java 17+</span>
+    <span class="chip">Streams &amp; Lambdas</span>
+    <span class="chip">Multithreading</span>
+    <span class="chip">ReentrantLock</span>
+    <span class="chip">REST API</span>
+  </div>
+  <div class="muted">
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- ==================== MODALS & DRAWERS ==================== -->
+
+<!-- 1. GENERIC BOOK DETAILS MODAL -->
+<div class="modal" id="modal" hidden>
+  <div class="sheet glass modal-sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="x" id="mClose" aria-label="Close">×</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<!-- 2. AUTHENTICATION & LOGIN MODAL -->
+<div class="modal" id="authModal" hidden>
+  <div class="sheet glass auth-sheet" role="dialog" aria-modal="true">
+    <button class="x" id="authClose" aria-label="Close">×</button>
+    <div class="auth-tabs">
+      <button class="auth-tab on" id="tabSignIn">Sign In</button>
+      <button class="auth-tab" id="tabRegister">Create Account</button>
+      <button class="auth-tab" id="tabDemo">1-Click Demo</button>
+    </div>
+
+    <!-- Sign In Pane -->
+    <form id="signInForm" class="auth-form">
+      <h3>Welcome Back to BookLoop</h3>
+      <p class="muted sm">Sign in with your campus credentials</p>
+      <label>
+        Campus Email
+        <input type="email" id="loginEmail" required placeholder="aarav@campus.edu" value="aarav@campus.edu">
+      </label>
+      <label>
+        Password
+        <input type="password" id="loginPass" required placeholder="password123" value="password123">
+      </label>
+      <p class="err" id="loginErr"></p>
+      <button type="submit" class="btn amber lg glow-hover">Sign In</button>
+    </form>
+
+    <!-- Register Pane -->
+    <form id="registerForm" class="auth-form" hidden>
+      <h3>Create Student Account</h3>
+      <p class="muted sm">Join the campus academic exchange</p>
+      <label>
+        Full Name *
+        <input type="text" id="regName" required placeholder="e.g. Diya Sharma">
+      </label>
+      <label>
+        Campus Email *
+        <input type="email" id="regEmail" required placeholder="diya@campus.edu">
+      </label>
+      <div class="row">
+        <label>
+          Department *
+          <input type="text" id="regDept" required placeholder="CSE (AI & ML)">
+        </label>
+        <label>
+          Semester *
+          <select id="regSem">
+            <option value="1">Semester 1</option>
+            <option value="2">Semester 2</option>
+            <option value="3" selected>Semester 3</option>
+            <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>
+            <option value="6">Semester 6</option>
+            <option value="7">Semester 7</option>
+            <option value="8">Semester 8</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label>
+          Student Roll ID *
+          <input type="text" id="regRoll" required placeholder="2024BCSE102">
+        </label>
+        <label>
+          Password *
+          <input type="password" id="regPass" required placeholder="••••••••" value="password123">
+        </label>
+      </div>
+      <p class="err" id="regErr"></p>
+      <button type="submit" class="btn emerald lg">Register Account</button>
+    </form>
+
+    <!-- Demo 1-Click Pane -->
+    <div id="demoPane" class="auth-form" hidden>
+      <h3>Quick Demo Accounts</h3>
+      <p class="muted sm">Switch directly into any of the seeded student profiles:</p>
+      <div class="demo-student-grid" id="demoStudentGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. DIRECT P2P CHAT DRAWER -->
+<div class="modal" id="chatModal" hidden>
+  <div class="sheet glass chat-sheet" role="dialog" aria-modal="true">
+    <button class="x" id="chatClose" aria-label="Close">×</button>
+    <div class="chat-header">
+      <div class="chat-peer-avatar" id="chatPeerAvatar">R</div>
+      <div>
+        <h3 id="chatPeerName">Rohan Verma</h3>
+        <p class="muted sm" id="chatBookRef">About: Introduction to Algorithms</p>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <p class="muted sm center">No messages yet. Say hello!</p>
+    </div>
+    <form class="chat-input-bar" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Type a message or price counter-offer..." maxlength="240" required>
+      <button type="button" class="btn ghost sm" id="chatOfferBtn">🏷️ Offer ₹</button>
+      <button type="submit" class="btn amber sm">Send</button>
+    </form>
+    <div class="chat-quick-replies">
+      <button type="button" class="quick-pill" data-txt="Is this book still available?">Is this available?</button>
+      <button type="button" class="quick-pill" data-txt="Can we meet at the Central Library today?">Meet at Library?</button>
+      <button type="button" class="quick-pill" data-txt="Will you accept ₹200 for this?">Accept ₹200?</button>
+    </div>
+  </div>
+</div>
+
+<!-- 4. FAIR PRICE CALCULATOR MODAL -->
+<div class="modal" id="calcModal" hidden>
+  <div class="sheet glass calc-sheet" role="dialog" aria-modal="true">
+    <button class="x" id="calcClose" aria-label="Close">×</button>
+    <div class="calc-header">
+      <span class="calc-icon">⚡</span>
+      <div>
+        <h3>Fair Resale Price Calculator</h3>
+        <p class="muted sm">Computes fair student resale prices based on physical condition &amp; age</p>
+      </div>
+    </div>
+
+    <div class="calc-body">
+      <div class="calc-control">
+        <label>Original MRP / Retail Price (₹): <b id="calcMrpVal">₹650</b></label>
+        <input type="range" id="cMrp" min="100" max="2500" step="50" value="650">
+      </div>
+
+      <div class="calc-control">
+        <label>Physical Book Condition</label>
+        <select id="cCond">
+          <option value="LIKE_NEW">Like New (100% Value Score)</option>
+          <option value="GOOD" selected>Good (75% Value Score)</option>
+          <option value="FAIR">Fair (50% Value Score)</option>
+          <option value="WORN">Well Loved (25% Value Score)</option>
+        </select>
+      </div>
+
+      <div class="calc-control">
+        <label>Semesters Used / Age: <b id="calcSemVal">2 Semesters</b></label>
+        <input type="range" id="cSem" min="0" max="6" step="1" value="2">
+      </div>
+
+      <div class="calc-control">
+        <label>Highlighting / Marking Level</label>
+        <select id="cHl">
+          <option value="NONE" selected>None (Clean pages)</option>
+          <option value="LIGHT">Light (Pencil notes)</option>
+          <option value="MODERATE">Moderate (Highlighter)</option>
+          <option value="HEAVY">Heavy (Pen &amp; marker)</option>
+        </select>
+      </div>
+
+      <!-- Result Card -->
+      <div class="calc-result-box glass">
+        <div class="calc-res-item">
+          <span>Recommended Price</span>
+          <b class="price-highlight" id="calcSuggested">₹260</b>
+        </div>
+        <div class="calc-res-item">
+          <span>Buyer Savings</span>
+          <b class="savings-highlight" id="calcSavings">₹390 (60% OFF)</b>
+        </div>
+        <div class="calc-badge" id="calcDealBadge">Great Campus Price ✨</div>
+      </div>
+
+      <div class="calc-actions">
+        <button class="btn amber" id="calcApplyBtn">Apply This Price to Listing Form</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. CAMPUS MEETUP SAFE ZONE SCHEDULER MODAL -->
+<div class="modal" id="meetupModal" hidden>
+  <div class="sheet glass meetup-sheet" role="dialog" aria-modal="true">
+    <button class="x" id="meetupClose" aria-label="Close">×</button>
+    <h3>📍 Campus Safe Meetup Planner</h3>
+    <p class="muted sm">Coordinate a safe in-person textbook handoff</p>
+
+    <form id="meetupForm">
+      <label>
+        Select Official Campus Safe Zone
+        <select id="meetupSpotSel" required>
+          <option value="Central Library — 2nd Floor Reference Desk">Central Library — 2nd Floor Reference Desk (Recommended)</option>
+          <option value="Campus Main Canteen / Cafeteria Foyer">Campus Main Canteen / Cafeteria Foyer</option>
+          <option value="Student Activity Center (SAC) — Reception Lounge">Student Activity Center (SAC) — Reception Lounge</option>
+          <option value="Department of CSE — 1st Floor Lab Corridor">Department of CSE — 1st Floor Lab Corridor</option>
+          <option value="Main Gate — Security Kiosk Entrance">Main Gate — Security Kiosk Entrance</option>
+        </select>
+      </label>
+
+      <label>
+        Meeting Time Slot
+        <input type="text" id="meetupTimeInput" placeholder="e.g. Today 4:30 PM (after Java lecture)" required>
+      </label>
+
+      <label>
+        Landmark Hint / Note
+        <input type="text" id="meetupNotesInput" placeholder="e.g. I will be wearing a blue hoodie near reading table 4">
+      </label>
+
+      <p class="err" id="meetupErr"></p>
+      <button type="submit" class="btn emerald lg">Confirm Meetup Plan</button>
+    </form>
+  </div>
+</div>
+
+<!-- 6. STUDENT WISHLIST MODAL -->
+<div class="modal" id="wishlistModal" hidden>
+  <div class="sheet glass wishlist-sheet" role="dialog" aria-modal="true">
+    <button class="x" id="wishlistClose" aria-label="Close">×</button>
+    <div class="wish-head">
+      <h3>❤️ My Saved Wishlist</h3>
+      <span class="muted sm" id="wishCountText">0 saved items</span>
+    </div>
+    <p class="muted sm">Get notified when classmates list these books or when prices drop.</p>
+    <div class="wishlist-grid" id="wishlistGrid">
+      <p class="empty glass">Your wishlist is currently empty. Click the heart on any book to track it!</p>
+    </div>
+  </div>
+</div>
+
+<!-- 7. PEER REVIEW & TRUST MODAL -->
+<div class="modal" id="reviewModal" hidden>
+  <div class="sheet glass review-sheet" role="dialog" aria-modal="true">
+    <button class="x" id="reviewClose" aria-label="Close">×</button>
+    <h3>⭐ Student Peer Review &amp; Trust Rating</h3>
+    <p class="muted sm" id="reviewPeerDesc">Leave feedback for your recent book handoff</p>
+
+    <form id="reviewForm">
+      <div class="star-rating" id="starRating">
+        <span class="star" data-val="1">★</span>
+        <span class="star" data-val="2">★</span>
+        <span class="star" data-val="3">★</span>
+        <span class="star" data-val="4">★</span>
+        <span class="star on" data-val="5">★</span>
+      </div>
+      <input type="hidden" id="ratingVal" value="5">
+
+      <label>
+        Feedback Badge Tag
+        <select id="reviewTagSel">
+          <option value="Punctual &amp; Friendly">Punctual &amp; Friendly</option>
+          <option value="Book in Mint Condition">Book in Mint Condition</option>
+          <option value="Academic Hero">Academic Hero</option>
+          <option value="Super Fast Responder">Super Fast Responder</option>
+        </select>
+      </label>
+
+      <label>
+        Comment / Testimonial
+        <textarea id="reviewComment" rows="3" placeholder="Great experience! The book had clean pages and met right on time at the library desk." required></textarea>
+      </label>
+
+      <p class="err" id="reviewErr"></p>
+      <button type="submit" class="btn amber lg glow-hover">Submit Review &amp; Award Karma</button>
+    </form>
+
+    <div class="recent-peer-reviews">
+      <h4>Recent Classmate Reviews</h4>
+      <div id="peerReviewsList" class="reviews-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- 8. SECURITY PIN & HANDOFF RECEIPT MODAL -->
+<div class="modal" id="receiptModal" hidden>
+  <div class="sheet glass receipt-sheet" role="dialog" aria-modal="true">
+    <button class="x" id="receiptClose" aria-label="Close">×</button>
+    <div class="receipt-header">
+      <span class="receipt-icon">🔐</span>
+      <h3>Campus Handoff Security PIN</h3>
+      <p class="muted sm">Show this verification code to the seller at the safe zone</p>
+    </div>
+
+    <div class="pin-display-box">
+      <span class="pin-label">VERIFICATION PIN</span>
+      <strong class="pin-code" id="receiptPin">582-194</strong>
+      <span class="pin-hint">Match this PIN on meet-up to confirm identity</span>
+    </div>
+
+    <!-- Live QR Code Card -->
+    <div class="qr-code-box" id="receiptQrWrap">
+      <svg class="qr-svg" viewBox="0 0 100 100" id="receiptQrSvg">
+        <rect width="100" height="100" fill="#ffffff" rx="8"/>
+        <!-- Corner squares -->
+        <rect x="10" y="10" width="24" height="24" fill="#0e1630"/>
+        <rect x="14" y="14" width="16" height="16" fill="#ffffff"/>
+        <rect x="18" y="18" width="8" height="8" fill="#0e1630"/>
+        <rect x="66" y="10" width="24" height="24" fill="#0e1630"/>
+        <rect x="70" y="14" width="16" height="16" fill="#ffffff"/>
+        <rect x="74" y="18" width="8" height="8" fill="#0e1630"/>
+        <rect x="10" y="66" width="24" height="24" fill="#0e1630"/>
+        <rect x="14" y="70" width="16" height="16" fill="#ffffff"/>
+        <rect x="18" y="74" width="8" height="8" fill="#0e1630"/>
+        <!-- Data dots -->
+        <rect x="42" y="14" width="8" height="8" fill="#0e1630"/>
+        <rect x="52" y="24" width="8" height="8" fill="#0e1630"/>
+        <rect x="42" y="44" width="16" height="16" fill="#f5a524"/>
+        <rect x="66" y="44" width="8" height="8" fill="#0e1630"/>
+        <rect x="78" y="56" width="8" height="8" fill="#0e1630"/>
+        <rect x="44" y="74" width="12" height="12" fill="#0e1630"/>
+        <rect x="68" y="74" width="16" height="12" fill="#0e1630"/>
+      </svg>
+      <span class="qr-caption">📱 Quick-Scan PIN Verification</span>
+    </div>
+
+    <div class="receipt-details" id="receiptDetails"></div>
+
+    <div class="pin-verification-section" id="pinVerifySec">
+      <h4>Are you the Seller? Verify PIN</h4>
+      <div class="pin-input-row">
+        <input type="text" id="verifyPinInput" placeholder="Enter 6-digit PIN" maxlength="7">
+        <button type="button" class="btn emerald sm" id="verifyPinBtn">Verify PIN</button>
+      </div>
+      <p class="err" id="pinVerifyErr"></p>
+    </div>
+
+    <button type="button" class="btn ghost sm" id="printReceiptBtn">🖨️ Print / Save Summary</button>
+  </div>
+</div>
+
+<!-- 9. SEMESTER SYLLABUS BUNDLER MODAL -->
+<div class="modal" id="bundlerModal" hidden>
+  <div class="sheet glass bundler-sheet" role="dialog" aria-modal="true">
+    <button class="x" id="bundlerClose" aria-label="Close">×</button>
+    <div class="form-title-row">
+      <h3>📦 1-Click Semester Syllabus Bundler</h3>
+      <span class="form-badge">15% Campus Discount</span>
+    </div>
+    <p class="muted sm">Select your semester to bundle all essential syllabus textbooks into a single, discounted campus handoff.</p>
+
+    <div class="bundler-selector" style="margin:14px 0;">
+      <label>
+        Select Semester
+        <select id="bundleSemSel">
+          <option value="1">Semester 1 (Calculus, Physics, C Lang, Technical Comm)</option>
+          <option value="2">Semester 2 (Diff Equations, SICP, Electrodynamics, C++)</option>
+          <option value="3" selected>Semester 3 (CLRS Algorithms, Java, Verilog, Linear Algebra)</option>
+          <option value="4">Semester 4 (Operating Systems, DBMS, Sedra Microelectronics, Complex Vars)</option>
+          <option value="5">Semester 5 (Machine Learning, Networks, Compilers, Control)</option>
+          <option value="6">Semester 6 (Pattern Recognition, VLSI, NLP, Cybersecurity)</option>
+          <option value="7">Semester 7 (Deep Learning, Cloud Architecture, Reinforcement Learning)</option>
+          <option value="8">Semester 8 (Generative AI, Advanced Robotics, Capstone Project)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="bundle-preview-box glass" id="bundlePreview">
+      <!-- Generated dynamically based on selected semester -->
+    </div>
+
+    <div class="bundle-summary-bar">
+      <div>
+        <span>Individual Total: <del id="bundleOriginalTotal">₹1,240</del></span>
+        <strong class="bundle-price" id="bundleDiscountPrice">Bundle Price: ₹1,050</strong>
+        <span class="savings-highlight" id="bundleSavingsText">You save ₹190 (15% Package Discount)</span>
+      </div>
+      <button type="button" class="btn amber lg glow-hover" id="bundleOrderBtn">Reserve Complete Bundle</button>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING CAMPUS AI CHATBOT (LoopBot) -->
+<div class="chatbot-container" id="chatbotContainer">
+  <button class="chatbot-fab glow-hover" id="chatbotToggle" aria-label="Open LoopBot Campus AI Assistant" title="Ask LoopBot Campus Guide">
+    <span class="bot-avatar-icon">🤖</span>
+    <span class="bot-notification-dot"></span>
+  </button>
+
+  <div class="chatbot-window glass" id="chatbotWindow" hidden>
+    <div class="bot-header">
+      <div class="bot-identity">
+        <span class="bot-badge-icon">🤖</span>
+        <div>
+          <strong>LoopBot · Campus Guide</strong>
+          <small class="bot-status"><span class="dot"></span> Online &amp; Ready</small>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button type="button" class="btn ghost sm" id="botClearBtn" style="padding:2px 6px;font-size:11px;color:#fff;" title="Clear conversation">🗑️</button>
+        <button class="bot-close" id="chatbotClose" aria-label="Close Chatbot">×</button>
+    </div>
+
+    <div class="bot-messages" id="botMessages">
+      <div class="bot-msg bot">
+        <span class="bot-avatar">🤖</span>
+        <div class="bot-bubble">
+          Hi! I am <strong>LoopBot</strong>, your campus book assistant. Ask me anything about textbooks, recommended syllabus books, safe meetup zones, or the 6-digit PIN!
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Bot Prompt Chips -->
+    <div class="bot-chips" id="botChips">
+      <button type="button" class="bot-chip" data-q="Recommend books for Semester 3 CSE">📚 Sem 3 Books</button>
+      <button type="button" class="bot-chip" data-q="Where are campus safe meetup spots?">📍 Safe Zones</button>
+      <button type="button" class="bot-chip" data-q="Show me free textbooks on campus">🎁 Free Books</button>
+      <button type="button" class="bot-chip" data-q="How does the 6-digit Security PIN work?">🔐 Security PIN</button>
+      <button type="button" class="bot-chip" data-q="Search Open Library online">🌐 Open Library</button>
+    </div>
+
+    <form class="bot-input-bar" id="botForm">
+      <input type="text" id="botInput" placeholder="Ask LoopBot (e.g. recommend Sem 4 AI books)..." required>
+      <button type="submit" class="btn amber sm">Send</button>
+    </form>
+  </div>
+</div>
+
+<!-- CELEBRATION CONFETTI CANVAS -->
+<canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+<!-- TOAST CONTAINER -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

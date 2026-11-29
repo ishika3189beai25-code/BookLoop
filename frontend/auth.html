@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookLoop — Campus Student Authentication</title>
+  <meta name="description" content="Sign In or Sign Up to BookLoop Student Book Exchange & Resale Marketplace with LocalStorage session persistence.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* DEDICATED AUTH PAGE STYLING */
+    body.auth-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .auth-nav {
+      padding: 18px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+    .auth-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px 48px 16px;
+      z-index: 5;
+    }
+    .auth-card-wrap {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 32px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.18);
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+      animation: authCardIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes authCardIn {
+      0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .auth-card-wrap::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(99,102,241,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .auth-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .auth-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(99,102,241,0.12);
+      color: var(--accent);
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid rgba(99,102,241,0.2);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface2);
+      border-radius: 16px;
+      padding: 4px;
+      margin-bottom: 26px;
+      border: 1px solid var(--border);
+    }
+    .auth-tab-btn {
+      padding: 10px 14px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .auth-tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .auth-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .auth-form input,
+    .auth-form select {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+    .auth-form input:focus,
+    .auth-form select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+    }
+    .auth-form .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .auth-submit-btn {
+      background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(99,102,241,0.35);
+      transition: all 0.25s ease;
+      margin-top: 8px;
+    }
+    .auth-submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(236,72,153,0.45);
+    }
+    .quick-students-box {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+    }
+    .quick-students-box p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .quick-chips-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .quick-student-chip {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .quick-student-chip:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .storage-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #10b981;
+      font-weight: 600;
+      background: rgba(16,185,129,0.1);
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+    .auth-feedback {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+    .auth-feedback.success {
+      display: block;
+      background: rgba(16,185,129,0.15);
+      color: #10b981;
+      border: 1px solid rgba(16,185,129,0.3);
+    }
+    .auth-feedback.error {
+      display: block;
+      background: rgba(239,68,68,0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239,68,68,0.3);
+    }
+  </style>
+</head>
+<body class="auth-page">
+
+  <!-- AUTH TOP BAR -->
+  <header class="auth-nav">
+    <a href="index.html" class="brand" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;">
+      <span class="logo spin-slow" style="font-size:24px;">∞</span>
+      <span style="font-weight:800;font-size:1.3rem;letter-spacing:-0.5px;">Book<span style="color:var(--accent);">Loop</span></span>
+    </a>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+      <a href="index.html" class="btn ghost sm" style="text-decoration:none;">← Back to Marketplace</a>
+    </div>
+  </header>
+
+  <!-- MAIN AUTH CONTAINER -->
+  <main class="auth-container">
+    <div class="auth-card-wrap">
+      
+      <div class="auth-header">
+        <span class="auth-badge">🎓 Campus Passport &amp; LocalStorage Auth</span>
+        <h2 id="authTitle" style="font-size:1.7rem;font-weight:800;margin:0 0 6px 0;">Welcome to BookLoop</h2>
+        <p class="muted" id="authSubtitle" style="font-size:0.9rem;margin:0;">Sign in to your student account or register for your campus reading passport.</p>
+      </div>
+
+      <!-- TABS SWITCHER -->
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tabSignIn">
+          <span>🔑</span> Sign In
+        </button>
+        <button type="button" class="auth-tab-btn" id="tabSignUp">
+          <span>📝</span> Create Account
+        </button>
+      </div>
+
+      <!-- FEEDBACK BANNER -->
+      <div id="authFeedback" class="auth-feedback"></div>
+
+      <!-- 1. SIGN IN FORM -->
+      <form id="signInForm" class="auth-form">
+        <label>
+          Campus Email or Student ID
+          <input type="text" id="loginEmail" placeholder="e.g. aarav@campus.edu or 2023AIM012" required autocomplete="username">
+        </label>
+
+        <label>
+          Password
+          <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" value="password123">
+        </label>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;">
+          <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="rememberMe" checked> Remember me in this browser
+          </label>
+          <a href="javascript:void(0)" onclick="alert('For campus demo testing, passwords for all seeded students are: password123')" style="color:var(--accent);text-decoration:none;">Default: password123</a>
+        </div>
+
+        <button type="submit" class="auth-submit-btn" id="btnSubmitSignIn">
+          Sign In to Campus Passport 🚀
+        </button>
+
+        <!-- Quick 1-Click Demo Profiles -->
+        <div class="quick-students-box">
+          <p>⚡ 1-Click Instant Sign-In with Demo Profiles:</p>
+          <div class="quick-chips-grid">
+            <button type="button" class="quick-student-chip" data-id="1">👨‍💻 Aarav (CSE AI&amp;ML · Sem 4)</button>
+            <button type="button" class="quick-student-chip" data-id="2">👩‍🔬 Meera (ECE · Sem 3)</button>
+            <button type="button" class="quick-student-chip" data-id="3">👨‍🎓 Rohan (CSE · Sem 5)</button>
+            <button type="button" class="quick-student-chip" data-id="4">👩‍🏫 Isha (Maths · Sem 2)</button>
+            <button type="button" class="quick-student-chip" data-id="5">⚙️ Kabir (Mech · Sem 6)</button>
+            <button type="button" class="quick-student-chip" data-id="6">🤖 Nisha (AI&amp;ML · Sem 3)</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- 2. SIGN UP FORM -->
+      <form id="signUpForm" class="auth-form" style="display:none;">
+        <label>
+          Full Student Name *
+          <input type="text" id="regName" placeholder="e.g. Ananya Sen" required minlength="3">
+        </label>
+
+        <div class="form-row">
+          <label>
+            Campus Email *
+            <input type="email" id="regEmail" placeholder="ananya@campus.edu" required>
+          </label>
+          <label>
+            Student Roll / ID *
+            <input type="text" id="regRoll" placeholder="e.g. 2024AIM088" required pattern="[A-Za-z0-9]{6,12}">
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Department / Branch *
+            <select id="regDept" required>
+              <option value="CSE (AI &amp; ML)">CSE (AI &amp; ML)</option>
+              <option value="Computer Science">Computer Science &amp; Engg</option>
+              <option value="Data Science">Data Science</option>
+              <option value="ECE">Electronics &amp; Comm (ECE)</option>
+              <option value="Electrical">Electrical Engg</option>
+              <option value="Mechanical">Mechanical Engg</option>
+              <option value="Civil">Civil Engg</option>
+              <option value="Mathematics">Mathematics &amp; Computing</option>
+              <option value="Physics">Applied Physics</option>
+            </select>
+          </label>
+          <label>
+            Current Semester *
+            <select id="regSem" required>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4" selected>Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Create Password *
+            <input type="password" id="regPassword" placeholder="At least 6 characters" required minlength="6" value="password123">
+          </label>
+          <label>
+            Confirm Password *
+            <input type="password" id="regConfirmPassword" placeholder="Repeat password" required minlength="6" value="password123">
+          </label>
+        </div>
+
+        <label style="flex-direction:row;align-items:center;gap:8px;font-size:0.8rem;cursor:pointer;">
+          <input type="checkbox" id="regAgree" checked required>
+          I agree to the Campus Honor Code and 6-digit PIN Handoff verification rules.
+        </label>
+
+        <button type="submit" class="auth-submit-btn" id="btnSubmitSignUp">
+          Create Student Account &amp; Passport 🎓
+        </button>
+      </form>
+
+      <div style="text-align:center;margin-top:20px;">
+        <span class="storage-status-pill">
+          <span>●</span> Stored locally in Browser LocalStorage (Persistent)
+        </span>
+      </div>
+
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:16px;font-size:0.8rem;color:var(--muted);z-index:5;">
+    BookLoop Campus Academic Marketplace · 25CSE0202 Programming in Java
+  </footer>
+
+  <!-- CANVAS CONFETTI -->
+  <canvas id="confettiCanvas" style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:99999;" aria-hidden="true"></canvas>
+
+  <script>
+    'use strict';
+
+    // SEEDED STUDENTS
+    const SEED_STUDENTS = [
+      { id: 1, name: "Aarav Sharma", email: "aarav@campus.edu", department: "CSE (AI & ML)", semester: 4, studentIdNum: "2023AIM012", password: "password123", karma: 35, rating: 4.9, reviewsCount: 5, badges: ["Verified Student", "Top Rated"], wishlist: [5, 9] },
+      { id: 2, name: "Meera Kapoor", email: "meera@campus.edu", department: "ECE", semester: 3, studentIdNum: "2024ECE034", password: "password123", karma: 25, rating: 4.8, reviewsCount: 4, badges: ["Verified Student", "Quick Responder"], wishlist: [4] },
+      { id: 3, name: "Rohan Verma", email: "rohan@campus.edu", department: "CSE", semester: 5, studentIdNum: "2023CSE045", password: "password123", karma: 40, rating: 5.0, reviewsCount: 8, badges: ["Academic Hero", "Top Exchanger"], wishlist: [] },
+      { id: 4, name: "Isha Gill", email: "isha@campus.edu", department: "Mathematics", semester: 2, studentIdNum: "2025MAT008", password: "password123", karma: 20, rating: 4.7, reviewsCount: 3, badges: ["Verified Student"], wishlist: [] },
+      { id: 5, name: "Kabir Singh", email: "kabir@campus.edu", department: "Mechanical", semester: 6, studentIdNum: "2022MEC091", password: "password123", karma: 18, rating: 4.6, reviewsCount: 3, badges: ["Verified Student"], wishlist: [] },
+      { id: 6, name: "Nisha Rao", email: "nisha@campus.edu", department: "CSE (AI & ML)", semester: 3, studentIdNum: "2024AIM019", password: "password123", karma: 30, rating: 4.9, reviewsCount: 6, badges: ["Verified Student"], wishlist: [] }
+    ];
+
+    // Local Storage Helper
+    function getStoredStudents() {
+      try {
+        const raw = localStorage.getItem('bookloop_students');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      localStorage.setItem('bookloop_students', JSON.stringify(SEED_STUDENTS));
+      return SEED_STUDENTS;
+    }
+
+    function saveStudents(list) {
+      localStorage.setItem('bookloop_students', JSON.stringify(list));
+    }
+
+    function showFeedback(msg, isSuccess = true) {
+      const fb = document.getElementById('authFeedback');
+      fb.className = 'auth-feedback ' + (isSuccess ? 'success' : 'error');
+      fb.textContent = msg;
+      fb.style.display = 'block';
+    }
+
+    // Confetti Helper
+    function fireConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#6366f1', '#ec4899', '#10b981', '#f59e0b', '#3b82f6'];
+      for (let i = 0; i < 70; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          r: Math.random() * 6 + 3,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.5) * 14 - 3,
+          life: 90
+        });
+      }
+
+      function update() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          if (p.life > 0) {
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.25; // gravity
+            p.life--;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+        if (alive) requestAnimationFrame(update);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(update);
+    }
+
+    // Tab Switching
+    const tabSignIn = document.getElementById('tabSignIn');
+    const tabSignUp = document.getElementById('tabSignUp');
+    const signInForm = document.getElementById('signInForm');
+    const signUpForm = document.getElementById('signUpForm');
+    const authTitle = document.getElementById('authTitle');
+    const authSubtitle = document.getElementById('authSubtitle');
+
+    tabSignIn.onclick = () => {
+      tabSignIn.classList.add('active');
+      tabSignUp.classList.remove('active');
+      signInForm.style.display = 'flex';
+      signUpForm.style.display = 'none';
+      authTitle.textContent = 'Welcome Back!';
+      authSubtitle.textContent = 'Sign in to access your exchanges, wishlist, and peer chat.';
+      document.getElementById('authFeedback').style.display = 'none';
+    };
+
+    tabSignUp.onclick = () => {
+      tabSignUp.classList.add('active');
+      tabSignIn.classList.remove('active');
+      signUpForm.style.display = 'flex';
+      signInForm.style.display = 'none';
+      authTitle.textContent = 'Join BookLoop Campus';
+      authSubtitle.textContent = 'Create your student reading pass with zero fees and verified trust.';
+      document.getElementById('authFeedback').style.display = 'none';
+    };
+
+    // Sign In Submission
+    signInForm.onsubmit = e => {
+      e.preventDefault();
+      const emailOrRoll = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pwd = document.getElementById('loginPassword').value;
+
+      const students = getStoredStudents();
+      const student = students.find(s => 
+        (s.email.toLowerCase() === emailOrRoll || (s.studentIdNum && s.studentIdNum.toLowerCase() === emailOrRoll))
+      );
+
+      if (!student) {
+        showFeedback('No student account found with that email or Roll ID. Click "Create Account" to register.', false);
+        return;
+      }
+
+      if (student.password && student.password !== pwd) {
+        showFeedback('Invalid password. (Default demo password is: password123)', false);
+        return;
+      }
+
+      // Successful Login
+      localStorage.setItem('bookloop_me', String(student.id));
+      localStorage.setItem('bookloop_session', JSON.stringify({
+        id: student.id,
+        name: student.name,
+        department: student.department,
+        semester: student.semester,
+        email: student.email,
+        loggedInAt: new Date().toISOString()
+      }));
+
+      showFeedback(`🎉 Welcome back, ${student.name}! Redirecting to Marketplace...`, true);
+      fireConfetti();
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1100);
+    };
+
+    // Sign Up Submission
+    signUpForm.onsubmit = e => {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const roll = document.getElementById('regRoll').value.trim().toUpperCase();
+      const dept = document.getElementById('regDept').value;
+      const sem = parseInt(document.getElementById('regSem').value) || 1;
+      const pwd = document.getElementById('regPassword').value;
+      const confirmPwd = document.getElementById('regConfirmPassword').value;
+
+      if (pwd !== confirmPwd) {
+        showFeedback('Passwords do not match. Please verify.', false);
+        return;
+      }
+
+      const students = getStoredStudents();
+      const exists = students.some(s => s.email.toLowerCase() === email.toLowerCase() || s.studentIdNum === roll);
+      if (exists) {
+        showFeedback('An account with this email or Roll ID already exists! Please sign in.', false);
+        return;
+      }
+
+      const newId = students.reduce((max, s) => Math.max(max, s.id || 0), 0) + 1;
+      const newStudent = {
+        id: newId,
+        name,
+        email,
+        department: dept,
+        semester: sem,
+        studentIdNum: roll,
+        password: pwd,
+        karma: 25,
+        rating: 5.0,
+        reviewsCount: 1,
+        badges: ["Verified Student", "New Exchanger"],
+        wishlist: []
+      };
+
+      students.push(newStudent);
+      saveStudents(students);
+
+      localStorage.setItem('bookloop_me', String(newId));
+      localStorage.setItem('bookloop_session', JSON.stringify({
+        id: newStudent.id,
+        name: newStudent.name,
+        department: newStudent.department,
+        semester: newStudent.semester,
+        email: newStudent.email,
+        loggedInAt: new Date().toISOString()
+      }));
+
+      showFeedback(`🎉 Account successfully created for ${name}! Welcome to BookLoop. Redirecting...`, true);
+      fireConfetti();
+
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1200);
+    };
+
+    // Quick 1-Click Demo Profiles
+    document.querySelectorAll('.quick-student-chip').forEach(chip => {
+      chip.onclick = () => {
+        const id = parseInt(chip.dataset.id);
+        const students = getStoredStudents();
+        const student = students.find(s => s.id === id);
+        if (student) {
+          document.getElementById('loginEmail').value = student.email;
+          document.getElementById('loginPassword').value = student.password || 'password123';
+          showFeedback(`Selected profile: ${student.name} (${student.department}). Submitting...`, true);
+          fireConfetti();
+          localStorage.setItem('bookloop_me', String(student.id));
+          localStorage.setItem('bookloop_session', JSON.stringify(student));
+          setTimeout(() => { window.location.href = 'index.html'; }, 800);
+        }
+      };
+    });
+
+    // Theme Toggle
+    const themeBtn = document.getElementById('themeToggle');
+    function initTheme() {
+      const saved = localStorage.getItem('bookloop_theme') || 'dark';
+      document.documentElement.dataset.theme = saved;
+    }
+    initTheme();
+
+    if (themeBtn) {
+      themeBtn.onclick = () => {
+        const cur = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = cur;
+        localStorage.setItem('bookloop_theme', cur);
+      };
+    }
+  </script>
+</body>
+</html>
